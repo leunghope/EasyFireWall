@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.29.4-zh.1] — 2026-12-21
+
+**同步上游 easywall 2.29.4；采用 Go 1.27.5 构建，并补充中文本地化。**
+
+### 安全
+
+- **采用 Go 1.27.5 与 `golang.org/x/net` 0.64.0**，修复上游 2.29.3 中 `govulncheck` 判定可达的 6 个安全公告，涉及 `net/http`、HTTP/2、`mime/multipart` 与 `encoding/json`。
+- 同步上游 2.29.3 的 Go 1.27.4 与 Alpine 3.25 基础镜像升级，其中包含 OpenSSL、expat、zlib、BusyBox 的修复；2.29.2 镜像仍会被标记。
+- 升级 `golang.org/x/crypto` 0.61.0、`golang.org/x/sys` 0.51.0、`golang.org/x/text` 0.45.0。
+
+### 新增
+
+- **可选的 Cloudflare Web Analytics**：`web.toml` 新增 `cloudflare_web_analytics`（环境变量 `EASYWALL_WEB_CLOUDFLARE_WEB_ANALYTICS`，默认 `false`）。仅当部署在 Cloudflare 后方且开启 Web Analytics 时，CSP 才放行 `static.cloudflareinsights.com`（脚本）与 `cloudflareinsights.com`（连接）；默认不添加任何外部来源。相关配置、环境变量与安全文档已翻译。
+
+### 修复
+
+- 登录限流器的清理逻辑在持锁时读取时钟，修复仅由竞态检测器发现的测试数据竞争（上游 2.29.3）。
+
+### 其他
+
+- 依赖与工具链同步至上游 2.29.4：`flag-icons` 7.8.0、GoReleaser v2.20.5、govulncheck v1.10.0、golangci-lint v2.16.0、Node 26 工作流。
+- 保留本仓库中文界面、文档与独立发布源设置。
+
 ## [2.29.4] — 2026-12-12
 
 **Built with Go 1.27.5.**
@@ -3288,7 +3311,8 @@ After explicit configuration the following ICMPv6 types are allowed additionally
 - easywall Firewall Core Part running as root user finished
 - The New easywall will be one part running as root and one part running as easywall user which has access to config files.
 
-[Unreleased]: https://github.com/leunghope/EasyFireWall/compare/v2.29.4...HEAD
+[Unreleased]: https://github.com/leunghope/EasyFireWall/compare/v2.29.4-zh.1...HEAD
+[2.29.4-zh.1]: https://github.com/leunghope/EasyFireWall/releases/tag/v2.29.4-zh.1
 [2.29.2-zh.3]: https://github.com/leunghope/EasyFireWall/releases/tag/v2.29.2-zh.3
 [2.29.2-zh.2]: https://github.com/leunghope/EasyFireWall/releases/tag/v2.29.2-zh.2
 [2.29.2-zh.1]: https://git.f-tuan.com/leunghope/easywall/releases/tag/v2.29.2-zh.1
