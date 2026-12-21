@@ -48,6 +48,7 @@ description: easywall 读取的每个环境变量，以及这份清单为何只�
 | `EASYWALL_WEB_LANGUAGE` | `language` | string | 侧边栏切换器，按浏览器生效 | 回退界面语言——`locales/` 中任意语言代码；随附 `en`、`de`、`fr` |
 | `EASYWALL_WEB_UPDATE_CHECK` | `update_check` | bool | — | 每天向 github.com 查询一次是否有更新的版本 |
 | `EASYWALL_WEB_DEMO_MODE` | `demo_mode` | bool | — | 改用内存中的模拟实现运行，而不是连接 core——仅用于公开演示 |
+| `EASYWALL_WEB_CLOUDFLARE_WEB_ANALYTICS` | `cloudflare_web_analytics` | bool | — | 在 Content-Security-Policy 中允许 Cloudflare 的 Web Analytics 信标——仅在位于 Cloudflare 后方并开启该功能时使用 |
 | `EASYWALL_WEB_COUNTRY_LOOKUP` | `country_lookup` | bool | — | 在**已拦截流量**中标注每条被拒绝来源所属的国家/地区——默认开启，设为 `false` 则不发任何请求 |
 | `EASYWALL_WEB_TELEMETRY` | `telemetry` | bool | **系统** | 每天上报一次本安装——默认关闭，除非设置。设置后，更新完成后仪表盘不再询问 |
 | `EASYWALL_WEB_TRUSTED_PROXIES` | `trusted_proxies` | list | — | 以逗号分隔的地址与网段，其 `X-Forwarded-For` 头会被采信 |

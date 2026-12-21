@@ -19,7 +19,7 @@ description: 这套设计防御什么、不防御什么，以及塑造了它的 
 | 从 Web 进程提权 | 它没有内核访问权限。要触达 nftables，必须借助类型化协议所接受的命令 |
 | 认证暴力破解 | Argon2id，外加每个源地址每 10 分钟 5 次尝试 |
 | CSRF | Go 1.25 的 `net/http.CrossOriginProtection`——每个不安全方法都会校验 `Origin` 与 `Sec-Fetch-Site` |
-| XSS | `html/template` 默认转义；CSP 既不含 `'unsafe-inline'`，也不含任何外部来源 |
+| XSS | `html/template` 默认转义；CSP 既不含 `'unsafe-inline'`，也不含任何外部来源（`cloudflare_web_analytics` 会放行 Cloudflare 的信标，默认关闭） |
 | 会话劫持 | 仅限 HTTPS，`HttpOnly`、`Secure`、`SameSite=Lax`，最后一次使用后 600 秒结束，并且密码一变更所有会话立即结束 |
 | 把管理员锁在门外 | 确认窗口会自动回滚；如果它已经回滚而你仍然进不去，`easywall-core panic` 可以从控制台直接触达防火墙——见[恐慌模式](#panic-mode) |
 | 时钟阻断强制的第二因子 | 没有实时时钟的主板，或者时钟只是不准，都会让每个动态口令都验证失败。注册环节无需控制台访问即可从中恢复——见[时钟不准时](#if-the-clock-is-wrong) |

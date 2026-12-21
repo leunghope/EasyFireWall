@@ -5,6 +5,54 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.29.4] — 2026-12-12
+
+**Built with Go 1.27.5.**
+
+### Security
+
+- **Built with Go 1.27.5 and `golang.org/x/net` 0.64.0**, which fix six
+  advisories `govulncheck` finds reachable in 2.29.3: GO-2026-7037, -7049 and
+  -7051 (`net/http`), -7052 (HTTP/2, in the standard library and in x/net),
+  -7039 (`mime/multipart`), -7038 (`encoding/json`). `easywall-web` serves
+  HTTP with `net/http`.
+- `golang.org/x/crypto` 0.61.0, `golang.org/x/sys` 0.51.0,
+  `golang.org/x/text` 0.45.0.
+
+### Changed
+
+- Country flags from flag-icons 7.8.0.
+
+## [2.29.3] — 2026-12-08
+
+**Built with Go 1.27.4, on Alpine 3.25.**
+
+### Security
+
+- **Built with Go 1.27.4**, which fixes an HTTP/1 server crash in `net/http`
+  (GO-2026-6859, CVE-2026-97054). `govulncheck` finds it reachable in 2.29.2:
+  `easywall-web` serves HTTP/1 with `net/http`.
+- **The image is based on Alpine 3.25** (was 3.24.3): OpenSSL 3.5.10, expat
+  2.11.0, zlib 1.4, BusyBox 1.38.0. 2.29.2's image is flagged for fixed
+  advisories in all four, seven of them high; 2.29.2 images stay flagged until
+  replaced.
+- `golang.org/x/crypto` 0.60.0, `golang.org/x/net` 0.63.0. No advisory
+  against the packages easywall links (`acme`, `argon2`, `idna`, `bpf`).
+
+### Added
+
+- **`cloudflare_web_analytics`** in `web.toml` (env
+  `EASYWALL_WEB_CLOUDFLARE_WEB_ANALYTICS`, default `false`). Behind Cloudflare
+  with Web Analytics on, Cloudflare injects its beacon into every page and the
+  CSP blocked it. On, the key adds `https://static.cloudflareinsights.com` to
+  `script-src` and `https://cloudflareinsights.com` to `connect-src`, nothing
+  else.
+
+### Fixed
+
+- The login limiter's sweeper reads the clock under the limiter's lock. A
+  data race only the race detector saw, in tests.
+
 ## [2.29.2-zh.3] — 2026-11-25
 
 **更新检查改问本仓库，简体中文标为已审校。**
@@ -3240,10 +3288,12 @@ After explicit configuration the following ICMPv6 types are allowed additionally
 - easywall Firewall Core Part running as root user finished
 - The New easywall will be one part running as root and one part running as easywall user which has access to config files.
 
-[Unreleased]: https://github.com/leunghope/EasyFireWall/compare/v2.29.2-zh.3...HEAD
+[Unreleased]: https://github.com/leunghope/EasyFireWall/compare/v2.29.4...HEAD
 [2.29.2-zh.3]: https://github.com/leunghope/EasyFireWall/releases/tag/v2.29.2-zh.3
 [2.29.2-zh.2]: https://github.com/leunghope/EasyFireWall/releases/tag/v2.29.2-zh.2
 [2.29.2-zh.1]: https://git.f-tuan.com/leunghope/easywall/releases/tag/v2.29.2-zh.1
+[2.29.4]: https://github.com/jp1337/easywall/compare/v2.29.3...v2.29.4
+[2.29.3]: https://github.com/jp1337/easywall/compare/v2.29.2...v2.29.3
 [2.29.2]: https://github.com/jp1337/easywall/compare/v2.29.1...v2.29.2
 [2.29.1]: https://github.com/jp1337/easywall/compare/v2.29.0...v2.29.1
 [2.29.0]: https://github.com/jp1337/easywall/compare/v2.28.0...v2.29.0

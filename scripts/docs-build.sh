@@ -25,14 +25,14 @@ podman run --rm \
   -v "$PWD/docs:/srv:Z" \
   -v easywall-docs-gems:/usr/local/bundle \
   -w /srv \
-  docker.io/library/ruby:4.0.9 \
+  docker.io/library/ruby:4.0.10 \
   sh -c 'bundle install --quiet && JEKYLL_ENV=production bundle exec jekyll build'
 
 # The exact version .github/actions/build-search-index pins, with the exact same
 # three flags. A floating range, or one flag out of step, means the index these
 # checks run against is not the index easywall-project.org serves. Renovate's
 # pagefind customManager reads this line as well as the action's.
-npx --yes pagefind@1.5.2 --site docs/_site \
+npx --yes pagefind@1.6.0 --site docs/_site \
   --glob "docs/**/*.html" \
   --root-selector "main.content" \
   --force-language zh

@@ -30,7 +30,18 @@ func generateNonce() string {
 // SecurityHeaders adds hardened HTTP security headers to every response.
 // A per-request CSP nonce is generated and stored in the request context so
 // templates can reference it for the theme-init inline script.
-func SecurityHeaders(next http.Handler) http.Handler {
+//
+// cloudflareWebAnalytics (cloudflare_web_analytics) adds the two origins of
+// the beacon Cloudflare injects, and nothing else.
+func SecurityHeaders(cloudflareWebAnalytics bool) func(http.Handler) http.Handler {
+	script, report := "", ""
+	if cloudflareWebAnalytics {
+		script, report = " https://static.cloudflareinsights.com", " https://cloudflareinsights.com"
+	}
+	return func(next http.Handler) http.Handler { return securityHeaders(next, script, report) }
+}
+
+func securityHeaders(next http.Handler, script, report string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		nonce := generateNonce()
 		h := w.Header()
@@ -43,9 +54,10 @@ func SecurityHeaders(next http.Handler) http.Handler {
 			// Fonts are self-hosted (see DESIGN.md § Typography), so no external
 			// origin is permitted anywhere: easywall frequently runs on machines
 			// without outbound internet access, and an administrative interface
-			// has no business making third-party requests.
-			"default-src 'self'; script-src 'self' 'nonce-%s'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'",
-			nonce,
+			// has no business making third-party requests. The one exception is
+			// opt-in: cloudflare_web_analytics, for an instance behind Cloudflare.
+			"default-src 'self'; script-src 'self' 'nonce-%s'%s; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'%s",
+			nonce, script, report,
 		))
 		ctx := context.WithValue(r.Context(), nonceCtxKey, nonce)
 		next.ServeHTTP(w, r.WithContext(ctx))
@@ -298,6 +310,8 @@ func limiterKey(ip string) string {
 }
 
 // loginClock is the limiter's clock, so a test can walk it through ten minutes.
+// A test changes it, and whatever it returns, only while holding loginLimiter.mu:
+// the sweeper goroutine reads it from outside the test.
 var loginClock = time.Now
 
 type rateBucket struct {
@@ -333,7 +347,13 @@ func LoginRateLimit(resolve func(*http.Request) (string, bool),
 			ticker := time.NewTicker(time.Minute)
 			defer ticker.Stop()
 			for range ticker.C {
-				sweepLoginBuckets(loginClock())
+				// Read under the lock a test swaps the clock under: this goroutine
+				// outlives every test, and a bare read was a data race whenever the
+				// ticker fired mid-test.
+				loginLimiter.mu.Lock()
+				now := loginClock()
+				loginLimiter.mu.Unlock()
+				sweepLoginBuckets(now)
 			}
 		}()
 	})

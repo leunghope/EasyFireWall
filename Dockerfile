@@ -2,7 +2,7 @@
 # Pinned to the patch, and to the same one as go.mod's toolchain line — a test
 # compares the two. `golang:1.26-alpine` floated to whatever the newest 1.26 was,
 # which is how this image came to be built by a Go version no workflow tested with.
-FROM golang:1.27.4-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 WORKDIR /src
 
@@ -21,7 +21,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
       -o /out/easywall-web ./cmd/easywall-web
 
 # ── Stage 2: Runtime ─────────────────────────────────────────────────────────
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Provenance, set here rather than in one of the workflows, because there are
 # three build paths — GoReleaser for a release, publish-edge for :edge, and a

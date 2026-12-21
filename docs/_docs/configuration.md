@@ -227,6 +227,7 @@ easywall-core --version     # easywall-core {{ site.version }}
 | `notify_on_failed_logins` | bool | 同一地址反复登录失败时通知——默认 `false` |
 | `country_lookup` | bool | 在**被拦截的流量**页面上标出每个被拒绝来源登记在哪个国家/地区——默认 `true`。开启时每天下载 ipverse 的列表；设为 `false` 则不发请求。见[每一次离开主机的请求](#every-request-that-leaves-the-host) |
 | `demo_mode` | bool | 针对内存中的模拟对象运行，而不是 core。仅用于公开演示——绝不要用在你正在保护的主机上 |
+| `cloudflare_web_analytics` | bool | 位于 Cloudflare 后方并开启 Web Analytics 时：Content-Security-Policy 允许其注入的信标（`static.cloudflareinsights.com`、`cloudflareinsights.com`）。默认 `false`——此时策略不列任何外部来源 |
 | `trusted_proxies` | array of strings | 其 `X-Forwarded-For` 头会被采信的地址与网络。默认空，表示以 TCP 对端为准。列出条目要付出什么代价，见[位于反向代理之后](#behind-a-reverse-proxy) |
 | `health_allow` | array of strings | 可以读取 `/healthz` 的地址与网络。默认仅回环。见[谁可以读取 /healthz](#who-may-read-healthz) |
 
